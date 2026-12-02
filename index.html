@@ -627,11 +627,9 @@ const provincesGeoJSON = {"type":"FeatureCollection","features":[{"type":"Featur
         L.DomEvent.stopPropagation(e);
         showProvince(this);
       });
-      layer.on('mouseover', function(){ if (this !== selected){ this.setStyle(HOVER_STYLE); this.bringToFront(); } });
-      layer.on('mouseout',  function(){
-        if (this !== selected) geoLayer.resetStyle(this);
-        if (selected) selected.bringToFront();
-      });
+      // pas de bringToFront() au survol : réordonner le SVG pendant un clic peut faire perdre ce clic
+      layer.on('mouseover', function(){ if (this !== selected) this.setStyle(HOVER_STYLE); });
+      layer.on('mouseout',  function(){ if (this !== selected) geoLayer.resetStyle(this); });
     }
   }).addTo(map);
 
